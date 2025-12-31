@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pseudonaja Editor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="core.css">
+
+  <!-- Core libraries -->
+  <script src="webfont.js"></script>
+  <script src="html2canvas.min.js"></script>
+
+  <!-- Main runtime (must exist in same folder) -->
+  <script type="module" src="core.js"></script>
+</head>
+
+<body>
+
+  <!-- MAIN APP ROOT -->
+  <div id="app">
+
+    <!-- EDITOR / UI -->
+    <div id="editor-container">
+      <!-- your editor HTML stays exactly as-is -->
+    </div>
+
+    <!-- CONSOLE / OUTPUT -->
+    <div id="console-container"></div>
+
+  </div>
+
+  <!-- MAIN APPLICATION LOGIC -->
+  <script src="editor.bundle.js"></script>
+
+  <!-- PYTHON (Pyodide) -->
+  <py-config>
+    [[fetch]]
+    files = [
+      "main.py",
+      "ps2/__init__.py",
+      "ps2/app.py",
+      "ps2/expr/expression.py",
+      "ps2/interpret/interpretor.py",
+      "ps2/parser/parser.py",
+      "ps2/scan/scanner.py",
+      "ps2/symbol_table/environment.py",
+      "ps2/utilities.py"
+    ]
+  </py-config>
+
+  <script type="py" src="main.py"></script>
+
+  <!-- Optional debug helper -->
+  <script>
+    window.addEventListener("error", e => {
+      console.error("Runtime error:", e.message);
+    });
+  </script>
+
+</body>
+</html>
